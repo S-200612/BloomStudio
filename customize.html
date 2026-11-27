@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Studio | Customize</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+
+            <a class="logo" href="index.html">
+                ✿ bloom<span class="logo-accent">studio.</span>
+                <small>FLOWERS & LITTLE JOYS</small>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="collections.html">Collections</a>
+                <a href="customize.html" class="active">Customize</a>
+                <a href="order.html">Order</a>
+            </nav>
+
+    </div>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <p class="eyebrow">MADE JUST FOR YOU</p>
+            <h1>Create your <em>bouquet.</em></h1>
+            <p>Design a beautiful gift with your favorite flowers.</p>
+        </section>
+
+        <section class="form-grid">
+
+            <form class="panel" action="order.html" method="get">
+
+                <h2>Make it Personal</h2>
+
+                <label for="flower">Flower Type</label>
+
+                <select id="flower" name="flower" onchange="calculatePrice()">
+
+                    <option value="roses">Blush Roses - 210 SAR</option>
+
+                    <option value="tulips">Sweet Tulips - 200 SAR</option>
+
+                    <option value="peonies">Dreamy Peonies - 220 SAR</option>
+
+                    <option value="babyroses">Baby Rose Blush - 190 SAR</option>
+
+                </select>
+
+
+                <label for="size">Bouquet Size</label>
+
+                <select id="size" name="size" onchange="calculatePrice()">
+
+                    <option value="0">Small (10-12 stems)</option>
+
+                    <option value="20">Medium (16-20 stems) +20 SAR</option>
+
+                    <option value="40">Large (24-30 stems) +40 SAR</option>
+
+                </select>
+
+
+                <label for="arrangement">Flower Presentation</label>
+
+                <select id="arrangement" name="arrangement" onchange="calculatePrice()">
+
+                    <option value="0">Wrapped Bouquet</option>
+
+                    <option value="40">Elegant Glass Vase +40 SAR</option>
+
+                </select>
+
+
+                <label for="extra">Special Touches</label>
+
+                <select id="extra" name="extra" onchange="calculatePrice()">
+
+                    <option value="0">Classic Wrapping</option>
+
+                    <option value="15">Premium Ribbon +15 SAR</option>
+
+                    <option value="25">Ribbon & Gift Card +25 SAR</option>
+
+                </select>
+
+
+                <label for="balloon">Letter or Number Balloons</label>
+
+                <input type="text" id="balloon" name="balloon"
+                    placeholder="Example: S or 21"
+                    maxlength="8"
+                    pattern="[A-Za-z0-9]{0,8}"
+                    oninput="calculatePrice()">
+
+                <p class="note">
+                    15 SAR per letter or number. Optional.
+                </p>
+
+
+                <label for="quantity">Quantity</label>
+
+                <input type="number" id="quantity" name="quantity"
+                    value="1" min="1" max="10" step="1" required
+                    oninput="calculatePrice()">
+
+
+                <div class="buttons">
+
+                    <button type="button" class="outline" onclick="calculatePrice()">
+                        Calculate Price
+                    </button>
+
+                    <button type="submit">
+                        Continue to Order
+                    </button>
+
+                </div>
+
+                </form>
+
+
+            <!-- Price Summary -->
+
+            <aside class="panel total-panel">
+
+                <img id="bouquetImage" src="images/roses.jpg" alt="Selected flowers">
+
+                <p class="eyebrow">YOUR BOUQUET</p>
+
+                <h2>Price Summary</h2>
+
+                <p class="price-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">210.00 SAR</strong>
+                </p>
+
+                <p class="price-row">
+                    <span>Discount</span>
+                    <strong id="discount">21.00 SAR</strong>
+                </p>
+
+                <p class="price-row grand">
+                    <span>Total</span>
+                    <strong id="total">189.00 SAR</strong>
+                </p>
+
+                <p class="note">
+                    Get 10% off when your subtotal reaches 200 SAR.
+                    Balloon prices are calculated per order.
+                </p>
+
+                <p id="priceError"></p>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Bouquet Size Guide -->
+
+        <section class="panel size-guide">
+
+            <h2>Bouquet Size Guide</h2>
+
+            <img class="size-photo" src="images/size-guide.jpg"
+                alt="Small, medium and large bouquets">
+
+            <div class="size-labels">
+
+                <article>
+                    <h3>Small</h3>
+                    <p>10-12 stems</p>
+                    <strong>Base price</strong>
+                </article>
+
+                <article>
+                    <h3>Medium</h3>
+                    <p>16-20 stems</p>
+                    <strong>+20 SAR</strong>
+                </article>
+
+                <article>
+                    <h3>Large</h3>
+                    <p>24-30 stems</p>
+                    <strong>+40 SAR</strong>
+                </article>
+
+            </div>
+            <p class="note">Sizes and stem counts are approximate.</p>
+        </section>
+
+
+        <!-- Ordered List -->
+
+            <section class="panel">
+            <h2>How It Works</h2>
+
+                <ol>
+                <li>Choose your favorite flower type.</li>
+                <li>Select the size and presentation.</li>
+                <li>Add your special touches.</li>
+                <li>Review the price and continue to order.</li>
+            </ol>
+        </section>
+        </main>
+        <footer>
+        <div>
+            <strong>Bloom Studio.</strong>
+            <p>CIS 201 - Web Design Project</p>
+            </div>
+        <p id="today"></p>
+    </footer>
+</body>
+</html>

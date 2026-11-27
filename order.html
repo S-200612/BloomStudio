@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom Studio | Order</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+
+            <a class="logo" href="index.html">
+                ✿ bloom<span class="logo-accent">studio.</span>
+                <small>FLOWERS & LITTLE JOYS</small>
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="collections.html">Collections</a>
+                <a href="customize.html">Customize</a>
+                <a href="order.html" class="active">Order</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+            <p class="eyebrow">ONE LAST LITTLE DETAIL</p>
+            <h1>Complete your <em>order.</em></h1>
+            <p>Make someone's day a little more beautiful.</p>
+        </section>
+
+        <section class="panel" id="startOrder">
+
+            <h2>Customize Your Bouquet</h2>
+
+            <p>Please choose your flowers before placing an order.</p>
+
+            <a class="button" href="customize.html">
+                Customize Bouquet
+            </a>
+
+        </section>
+
+        <section id="orderPage" hidden>
+
+            <form class="panel" onsubmit="return submitOrder()">
+
+                <h2>Your Details</h2>
+
+                <label for="customer">Full Name</label>
+                <br>
+                <input type="text" id="customer"
+                    placeholder="Enter your name" required>
+
+                <br>
+
+                <label for="email">Email Address</label>
+                <br>
+                <input type="email" id="email"
+                    placeholder="you@example.com" required>
+
+                <br>
+
+                <label for="message">Gift Message</label>
+                <br>
+                <textarea id="message" rows="4"
+                    placeholder="Write a special message..."
+                    maxlength="160"></textarea>
+
+                <input type="hidden" id="flower">
+                <input type="hidden" id="size">
+                <input type="hidden" id="arrangement">
+                <input type="hidden" id="extra">
+                <input type="hidden" id="quantity">
+                <input type="hidden" id="balloon">
+
+                <section class="panel total-panel">
+
+                    <h2>Order Summary</h2>
+
+                    <img id="bouquetImage"
+                        src="images/roses.jpg"
+                        alt="Your selected bouquet">
+
+                    <p>Subtotal:
+                        <strong id="subtotal"></strong>
+                    </p>
+
+                    <p>Discount:
+                        <strong id="discount"></strong>
+                    </p>
+
+                    <p class="grand">Total:
+                        <strong id="total"></strong>
+                    </p>
+
+                    <p id="priceError"></p>
+
+                    <a class="text-link" href="customize.html">
+                        Edit Bouquet
+                    </a>
+
+                </section>
+
+                <button type="submit">
+                    Confirm Order
+                </button>
+
+            </form>
+
+            <section class="panel confirmation"
+                id="confirmation" hidden>
+
+                <h2>♡ Thank You for Your Order!</h2>
+
+                <pre id="receipt"></pre>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>Bloom Studio.</strong>
+        <p>CIS 201 - Web Design Project</p>
+        <p id="today"></p>
+    </footer>
+
+</body>
+
+</html>
